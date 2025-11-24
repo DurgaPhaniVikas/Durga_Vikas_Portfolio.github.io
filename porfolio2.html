@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Durga Telu - Data Analyst Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --dark: #1e293b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .background::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -250px;
+            right: -250px;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .background::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -200px;
+            left: -200px;
+            animation: float 15s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(100px, -100px) scale(1.1); }
+            66% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-title {
+            font-size: 4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        /* Experience Cards */
+        .experience-grid {
+            display: grid;
+            gap: 40px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .job-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .company {
+            font-size: 1.2em;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .date-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .card li {
+            padding-left: 30px;
+            margin-bottom: 15px;
+            position: relative;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .card li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.5em;
+            line-height: 1;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
+        }
+
+        .skill-card h3 {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .project-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 50px rgba(99, 102, 241, 0.3);
+        }
+
+        .project-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* Education */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .education-card {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(139, 92, 246, 0.1));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .education-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.3);
+        }
+
+        .education-card h3 {
+            font-size: 1.6em;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .education-card p {
+            color: #cbd5e1;
+            font-size: 1.1em;
+        }
+
+        /* Certification */
+        .cert-container {
+            text-align: center;
+        }
+
+        .cert-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 25px 50px;
+            border-radius: 60px;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 15px 40px rgba(236, 72, 153, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-badge::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .cert-badge:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cert-badge:hover {
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: 0 20px 60px rgba(236, 72, 153, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 40px 20px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5em;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2em;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .skills-grid, .projects-grid, .education-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <nav>
+        <div class="container">
+            <div class="logo">DT</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Durga Telu</h1>
+            <p class="hero-subtitle">Data Analyst | Cloud Engineer | Analytics Expert | Data Analyst | AWS | Python | SQL | Power BI</p>
+            <p class="hero-description">
+                Transforming complex data into actionable insights. Specialized in AWS, Python, SQL, and Power BI with 3.5+ years of experience driving data-driven decisions at Fortune 500 companies.
+            </p>
+            <div class="cta-buttons">
+                <a href="#experience" class="btn btn-primary">View My Work</a>
+                <a href="mailto:durgaphanivikas2000@gmail.com" class="btn btn-secondary">Get In Touch</a>
+            </div>
+            <div class="contact-links">
+                <a href="tel:+16823736897">📞 +1 682-373-6897</a>
+                <a href="mailto:durgaphanivikas2000@gmail.com">✉️ Email</a>
+                <a href="https://github.com/yourusername" target="_blank">💻 GitHub</a>
+                <span>📍 USA</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="experience-grid">
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="job-title">Data Analyst</h3>
+                            <p class="company">McKesson | USA</p>
+                        </div>
+                        <span class="date-badge">Aug 2024 – Present</span>
+                    </div>
+                    <ul>
+                        <li>Engineered automated ETL pipelines in AWS Glue and Lambda, ingesting and transforming 2 TB of daily pharmacy transactions into Redshift, reducing data refresh time by 5.5 hours per load cycle.</li>
+                        <li>Developed Python-based validation scripts using Pandas and Boto3 to monitor data integrity across 8 regional warehouses, detecting anomalies in real time and improving shipment data accuracy by 14K records monthly.</li>
+                        <li>Optimized SQL and Redshift queries for claims and inventory datasets, improving query execution time from 12 minutes to under 3 minutes and enabling faster reporting across five enterprise dashboards.</li>
+                        <li>Integrated disparate data sources from S3, Oracle, and on-prem ERP systems, creating unified data models that supported compliance reporting for HIPAA and FDA regulatory audits.</li>
+                        <li>Automated business metrics dashboards in Power BI and QuickSight, visualizing trends in prescription volume, fulfillment accuracy, and supplier efficiency, used by 25+ business units for operational planning.</li>
+                        <li>Collaborated with data governance and engineering teams to implement AWS Lake Formation permissions and IAM role-based access, ensuring secured, auditable access for 100+ analysts across North America.</li>
+                    </ul>
+                </div>
+
+                <div class="card fade-in">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="job-title">Data Analyst</h3>
+                            <p class="company">Dell Technologies | India</p>
+                        </div>
+                        <span class="date-badge">May 2020 – Aug 2022</span>
+                    </div>
+                    <ul>
+                        <li>Constructed data ingestion frameworks using AWS Glue, Lambda, and S3 events, processing 4.6 TB of system telemetry data daily for hardware performance analytics across Dell's enterprise ecosystem.</li>
+                        <li>Programmed Python data scripts integrated with Boto3 and SQLAlchemy, cleansing and transforming millions of configuration logs into structured Redshift tables for downstream reporting pipelines.</li>
+                        <li>Streamlined ETL orchestration with Airflow DAGs and Step Functions, reducing pipeline failure incidents from 37 per quarter to under 8, while maintaining data lineage visibility.</li>
+                        <li>Engineered advanced Power BI dashboards using optimized DAX measures and scalable data models, enabling real-time visibility into operational KPIs and improving reports across more than 40 enterprise analytics users.</li>
+                        <li>Administered DevOps workflows in AWS CodePipeline and Jenkins, enabling automated deployment of analytics workloads and cutting manual release preparation time by 9 hours per iteration.</li>
+                        <li>Configured containerized environments with Docker and ECS Fargate, optimizing compute resource utilization across 7 active data clusters supporting internal analytics services.</li>
+                        <li>Implemented monitoring dashboards in CloudWatch and Grafana, visualizing storage consumption, job latency, and system uptime across multi-region data assets used by 20+ analyst teams.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card fade-in">
+                    <h3>🐍 Programming & Data</h3>
+                    <p>Python (Pandas, NumPy, Matplotlib, Seaborn), R, SQL (MySQL, PostgreSQL), NoSQL (MongoDB)</p>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3>☁️ Cloud & Big Data</h3>
+                    <p>AWS (Glue, Lambda, Redshift, S3, Lake Formation), Hadoop, Spark, Distributed Data Systems</p>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3>📊 Visualization & BI</h3>
+                    <p>Power BI (DAX), Tableau, QuickSight, Excel (PivotTables, VLOOKUP, Macros)</p>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3>🔄 ETL & Orchestration</h3>
+                    <p>SSIS, Airflow, AWS Step Functions, Data Pipelines, Data Transformation</p>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3>📈 Analytics & Statistics</h3>
+                    <p>Regression, Forecasting, Hypothesis Testing, A/B Testing, KPI Tracking, Trend Analysis</p>
+                </div>
+                <div class="skill-card fade-in">
+                    <h3>🛠️ DevOps & Tools</h3>
+                    <p>Docker, Jenkins, CodePipeline, Git, GitHub, CloudWatch, Grafana, JIRA, Confluence</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <h3>🎙️ Voice-to-Text Truth Detection</h3>
+                    <p>Built a Python system using FLAN-T5 and stylometric analysis to classify truthfulness from court trial videos and voice samples, detecting linguistic and tonal cues for deception analysis.</p>
+                </div>
+                <div class="project-card fade-in">
+                    <h3>🌍 Climate Change Research Analysis</h3>
+                    <p>Analyzed 30,000 climate research papers with Python and LDA, revealing cross-department collaboration trends and data-driven insights into global climate research networks.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-grid">
+                <div class="education-card fade-in">
+                    <h3>🎓 Master's in Data Science</h3>
+                    <p>University of North Texas</p>
+                    <p>Denton, TX | 2022 – 2024</p>
+                </div>
+                <div class="education-card fade-in">
+                    <h3>🎓 Bachelor's in Computer Science specialized in Mobile & Cloud technology</h3>
+                    <p>Jain University, India | 2017 – 2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container cert-container">
+            <h2 class="section-title">Certifications</h2>
+            <div class="cert-badge fade-in">
+                🏆 Microsoft Certified: Power BI Data Analyst Associate
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Durga Telu. Crafted with passion for data and design.</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">Let's build something amazing together.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.2s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .skill-card, .project-card, .education-card, .cert-badge').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
